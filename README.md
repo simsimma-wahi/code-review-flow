@@ -13,15 +13,11 @@ An intelligent code review system that automatically analyzes pull requests and 
 
 The Code Review Flow follows this structure:
 
-> **Note**: You can add visual flow diagrams to the `images/` directory and reference them here.
-> For example: `![Flow Diagram](images/flow-diagram.png)`
+![Flow Diagram](images/flow-diagram.png)
+
+*Note: Add your flow diagram image to `images/flow-diagram.png`*
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    PR Code Review Flow                      │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
                     ┌───────────────┐
                     │ Read PR File  │
                     └───────┬───────┘
@@ -63,6 +59,10 @@ The Code Review Flow follows this structure:
 ### Crew Structure
 
 When a complex review is needed, the crew executes in parallel:
+
+![Crew Structure](images/crew-structure.png)
+
+*Note: Add your crew structure diagram to `images/crew-structure.png`*
 
 ```
 ┌─────────────────────────────────────────────────────────┐
