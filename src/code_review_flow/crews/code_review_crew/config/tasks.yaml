@@ -1,0 +1,65 @@
+analyze_code_quality:
+  description: >
+    Analyze the provided code changes for code quality, maintainability,
+    best practices, and potential improvements. Focus on:
+    - Code structure and organization
+    - Adherence to coding standards
+    - Potential bugs or logic errors
+    - Performance considerations
+    - Code readability and maintainability
+    - Refactoring opportunities
+    
+    Provide a detailed analysis with specific examples from the code.
+  agent: code_quality_engineer
+  expected_output: >
+    A comprehensive code quality analysis including:
+    - Overall quality assessment
+    - Specific issues found with line references
+    - Code smells and anti-patterns identified
+    - Performance concerns
+    - Recommendations for improvement
+
+review_security:
+  description: >
+    Review the provided code changes for security vulnerabilities and
+    potential security risks. Focus on:
+    - Injection vulnerabilities (SQL, command, etc.)
+    - Authentication and authorization issues
+    - Data exposure and privacy concerns
+    - Input validation problems
+    - Cryptographic issues
+    - Security best practices compliance
+    
+    Provide a detailed security review with risk assessments.
+  agent: security_engineer
+  expected_output: >
+    A comprehensive security analysis including:
+    - Security vulnerabilities identified (with severity)
+    - Potential attack vectors
+    - Security best practices violations
+    - Risk assessment for each finding
+    - Recommendations for security improvements
+
+summarize_findings:
+  description: >
+    Review the code quality and security analyses and create a
+    comprehensive summary. Synthesize the findings from both reviews
+    into a clear, actionable report.
+  agent: review_summarizer
+  context:
+    - analyze_code_quality
+    - review_security
+  expected_output: >
+    A JSON object with the following structure:
+    {
+      "confidence": <integer between 0 and 100>,
+      "findings": "<string summary of key findings>",
+      "fix": [
+        {
+          "issue": "<description of issue>",
+          "solution": "<recommended solution>",
+          "explanation": "<why this fix is needed>"
+        }
+      ],
+      "recommendations": "<string with additional recommendations>"
+    }

@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Kickoff script for the code review flow."""
+
+import sys
+from code_review_flow.main import kickoff
+
+if __name__ == "__main__":
+    sys.exit(kickoff())

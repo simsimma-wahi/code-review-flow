@@ -1,0 +1,13 @@
+[project]
+name = "code-review-flow"
+version = "1.0.0"
+description = "Automatic Code Review Flow using CrewAI"
+requires-python = ">=3.11"
+dependencies = [
+    "crewai[tools]==1.3.0",
+    "pydantic>=2.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
