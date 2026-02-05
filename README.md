@@ -8,6 +8,7 @@ An intelligent code review system that automatically analyzes pull requests and 
 - **Parallel Processing**: Code quality and security reviews run in parallel for efficiency
 - **Comprehensive Analysis**: Deep analysis of code quality, security vulnerabilities, and best practices
 - **Flow-based Architecture**: Built with CrewAI Flows for flexible, maintainable workflows
+- **Extensible Tools**: Agents can be enhanced with CrewAI tools for file reading, code search, web search, and custom integrations
 
 ## Flow Diagram
 
@@ -200,6 +201,38 @@ Agents are defined in `config/agents.yaml`. The default agents include:
 - **Security Engineer**: Reviews security vulnerabilities and potential risks
 - **Review Summarizer**: Consolidates findings from both analyses
 
+#### Agent Tools
+
+Currently, agents use their LLM capabilities for code analysis. You can enhance agents with CrewAI tools by:
+
+1. **Adding tools to agents** in `crew.py`:
+   ```python
+   from crewai_tools import FileReadTool, CodeDocsSearchTool
+   
+   @agent
+   def code_quality_engineer(self) -> Agent:
+       return Agent(
+           config=self.agents_config['code_quality_engineer'],
+           tools=[FileReadTool(), CodeDocsSearchTool()],
+           verbose=True
+       )
+   ```
+
+2. **Available CrewAI Tools** (included with `crewai[tools]`):
+   - `FileReadTool` - Read and analyze code files
+   - `CodeDocsSearchTool` - Search code documentation
+   - `DirectoryReadTool` - Read directory structures
+   - `GitHubSearchTool` - Search GitHub repositories
+   - `WebsiteSearchTool` - Search the web for best practices
+   - `SerperDevTool` - Advanced web search
+   - And many more from the CrewAI tools ecosystem
+
+3. **Custom Tools**: You can create custom tools for specific needs like:
+   - Static code analysis integration
+   - Security scanning tools
+   - Code quality metrics
+   - Dependency vulnerability checks
+
 ### Tasks
 
 Tasks are defined in `config/tasks.yaml`. The flow includes:
@@ -227,6 +260,7 @@ See the flow diagram above for a visual representation of the complete workflow.
 1. Add agent definition to `config/agents.yaml`
 2. Reference the agent in `config/tasks.yaml`
 3. Update `crew.py` to include the new agent
+4. Optionally add tools to enhance agent capabilities (see Agent Tools section above)
 
 ### Modifying Review Logic
 
