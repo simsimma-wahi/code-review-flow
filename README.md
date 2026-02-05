@@ -9,6 +9,90 @@ An intelligent code review system that automatically analyzes pull requests and 
 - **Comprehensive Analysis**: Deep analysis of code quality, security vulnerabilities, and best practices
 - **Flow-based Architecture**: Built with CrewAI Flows for flexible, maintainable workflows
 
+## Flow Diagram
+
+The Code Review Flow follows this structure:
+
+> **Note**: You can add visual flow diagrams to the `images/` directory and reference them here.
+> For example: `![Flow Diagram](images/flow-diagram.png)`
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    PR Code Review Flow                      │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+                    ┌───────────────┐
+                    │ Read PR File  │
+                    └───────┬───────┘
+                            ▼
+                    ┌───────────────┐
+                    │Analyze Changes│
+                    │   (Router)    │
+                    └───────┬───────┘
+                            │
+            ┌───────────────┼───────────────┐
+            │               │               │
+            ▼               ▼               ▼
+      ┌─────────┐   ┌─────────────┐   ┌─────────┐
+      │ SIMPLE  │   │   COMPLEX   │   │  ERROR  │
+      └────┬────┘   └──────┬──────┘   └────┬────┘
+           │               │               │
+           ▼               ▼               │
+    ┌──────────┐    ┌──────────────┐      │
+    │  Simple  │    │ Full Crew    │      │
+    │  Review  │    │   Review     │      │
+    │  (LLM)   │    │  (Agents)    │      │
+    └────┬─────┘    └──────┬───────┘      │
+         │                  │              │
+         └──────────┬───────┘              │
+                    │                      │
+                    ▼                      │
+            ┌───────────────┐              │
+            │ Make Final    │              │
+            │   Decision    │              │
+            └───────┬───────┘              │
+                    │                      │
+                    └──────────┬───────────┘
+                               ▼
+                        ┌──────────────┐
+                        │ Print Result │
+                        └──────────────┘
+```
+
+### Crew Structure
+
+When a complex review is needed, the crew executes in parallel:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│              Code Review Crew                           │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  ┌──────────────────┐      ┌──────────────────┐         │
+│  │ Code Quality    │      │   Security       │         │
+│  │   Engineer      │      │   Engineer       │         │
+│  └────────┬────────┘      └────────┬─────────┘         │
+│           │                       │                    │
+│           ▼                       ▼                    │
+│  ┌──────────────────┐      ┌──────────────────┐         │
+│  │ Analyze Code     │      │  Review Security │         │
+│  │    Quality       │      │                  │         │
+│  └────────┬────────┘      └────────┬─────────┘         │
+│           │                       │                    │
+│           └───────────┬───────────┘                    │
+│                       ▼                                 │
+│              ┌──────────────────┐                       │
+│              │ Review Summarizer│                       │
+│              └────────┬─────────┘                       │
+│                       ▼                                 │
+│              ┌──────────────────┐                       │
+│              │ Summarize        │                       │
+│              │   Findings       │                       │
+│              └──────────────────┘                       │
+└─────────────────────────────────────────────────────────┘
+```
+
 ## Project Structure
 
 ```
@@ -127,12 +211,14 @@ Tasks are defined in `config/tasks.yaml`. The flow includes:
 
 The flow follows this pattern:
 1. **Read PR File**: Loads the pull request diff
-2. **Analyze Changes**: Routes to SIMPLE or COMPLEX review
+2. **Analyze Changes**: Routes to SIMPLE or COMPLEX review based on change complexity
 3. **Review Path**:
-   - **Simple Review**: Quick LLM-based review for minor changes
-   - **Full Crew Review**: Comprehensive agent-based analysis
-4. **Make Final Decision**: Synthesizes review results
-5. **Return Result**: Provides final recommendation
+   - **Simple Review**: Quick LLM-based review for minor changes (typos, formatting, small fixes)
+   - **Full Crew Review**: Comprehensive agent-based analysis with parallel code quality and security reviews
+4. **Make Final Decision**: Synthesizes review results into actionable recommendations
+5. **Return Result**: Provides final recommendation (Approve, Needs Changes, or Reject)
+
+See the flow diagram above for a visual representation of the complete workflow.
 
 ## Customization
 
